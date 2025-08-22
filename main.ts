@@ -179,23 +179,7 @@ function main(): void {
     let choice: string | undefined = undefined
 
     while (playersTotalOfCards <= 21) {
-        console.log(`Your bankroll: ${bankroll}`);
-        if (playersTotalOfCards === 21) {
-            console.log(`Your cards: [${playerCards}]`);
-            console.log(`Total of your cards: ${playersTotalOfCards}`);
-            console.log("You Won!");
-            bankroll! += bet;
-            console.log(`Your bankroll: ${bankroll}`);
-            break;
-        }
-        if (dealersTotalOfCards === 21) {
-            console.log(`dealer's cards: ${dealerCards}`);
-            console.log(`Total of dealer's cards: ${dealersTotalOfCards}`);
-            console.log("Dealer wins");
-            bankroll! -= bet;
-            console.log(`Your bankroll: ${bankroll}`);
-            break;
-        }
+        console.log(`Your bankroll: $${bankroll}`);
 
         choice = hitOrStand();
 
@@ -214,7 +198,7 @@ function main(): void {
                     console.log("dealer bust");
                     console.log("you won!");
                     bankroll! += bet;
-                    console.log(`Your bankroll: ${bankroll}`)
+                    console.log(`Your bankroll: $${bankroll}`)
                     break;
                 } else {
                     console.log("---------------------------------\n");
@@ -222,7 +206,14 @@ function main(): void {
                     console.log(`dealer's cards: [${dealerCards}]`);
                     console.log(`Total of dealer's cards: ${dealersTotalOfCards}`);
                     console.log("---------------------------------\n");
-                    continue;
+                    if (playersTotalOfCards === 21 && dealersTotalOfCards < 21) {
+                        console.log("You Won!");
+                        bankroll! += bet;
+                        console.log(`Your bankroll: $${bankroll}`);
+                        break;
+                    } else {
+                        continue;
+                    }
                 }
             }
             else {
@@ -231,9 +222,13 @@ function main(): void {
                 console.log(`dealer's cards: [${dealerCards}]`);
                 console.log(`Total of dealer's cards: ${dealersTotalOfCards}`);
                 console.log("---------------------------------\n");
-                checkWin(playersTotalOfCards, dealersTotalOfCards);
-                console.log(`Your bankroll: ${bankroll}`);
-                break;
+                const playerChoice = hitOrStand();
+                if (playerChoice === "stand") {
+                    checkWin(playersTotalOfCards, dealersTotalOfCards);
+                    console.log(`Your bankroll: $${bankroll}`);
+                    break;
+                }
+                continue;
 
             }
 
@@ -246,7 +241,7 @@ function main(): void {
                 console.log("you bust");
                 console.log("dealer wins!");
                 bankroll! -= bet;
-                console.log(`Your bankroll: ${bankroll}`)
+                console.log(`Your bankroll: $${bankroll}`)
                 break;
             }
             else {
