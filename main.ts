@@ -222,13 +222,9 @@ function main(): void {
                 console.log(`dealer's cards: [${dealerCards}]`);
                 console.log(`Total of dealer's cards: ${dealersTotalOfCards}`);
                 console.log("---------------------------------\n");
-                const playerChoice = hitOrStand();
-                if (playerChoice === "stand") {
-                    checkWin(playersTotalOfCards, dealersTotalOfCards);
-                    console.log(`Your bankroll: $${bankroll}`);
-                    break;
-                }
-                continue;
+                checkWin(playersTotalOfCards, dealersTotalOfCards);
+                console.log(`Your bankroll: $${bankroll}`);
+                break;
 
             }
 
